@@ -1,0 +1,48 @@
+# PRL-Miner-Agent Configuration
+# ==============================
+# Copy this to config.yaml and fill in your values.
+#
+# Environment variables override config file values:
+#   WALLET_ADDRESS, VAST_API_KEY, SEACLOUD_API_KEY
+#   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, TELEGRAM_PROXY
+
+agent:
+  # LLM provider for decision-making
+  llm_provider: deepseek       # or "openai"
+  model: deepseek-chat         # model name
+  decision_interval: 600       # seconds between decision cycles
+
+  # Maximum acceptable prices per GPU type
+  max_price_5090: 1.5          # $/hour
+  max_price_4090: 0.8
+  max_price_h100: 2.5
+
+miner:
+  version: v10
+  download_url: "https://pearlhash.xyz/downloads/pearl-miner-v10"
+  pool_node: "129.226.55.135:9000"  # Asian node
+
+wallet:
+  address: "prl1p6ma7a9gk5pgkuf3v4zc5p44ej28ze6xkrlwqhmg9v4tsd73mp0fqg89pxz"
+
+providers:
+  vast:
+    enabled: true
+    api_key: ""                 # Set via VAST_API_KEY env or here
+  seacloud:
+    enabled: false
+    api_key: ""
+  autodl:
+    enabled: false
+    api_key: ""
+
+notifications:
+  telegram:
+    enabled: true
+    bot_token: ""               # Set via TELEGRAM_BOT_TOKEN env
+    chat_id: ""                 # Set via TELEGRAM_CHAT_ID env
+    proxy: ""                   # Optional: http://127.0.0.1:7897
+
+naming:
+  prefix: "算力自由"            # Worker name prefix
+  start_index: 1                # Starting index for auto-naming
